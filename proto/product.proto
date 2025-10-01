@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+option go_package = "github.com/e-commerce-microservice/product-service/gen;productpb";
+
+service ProductService {
+    rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse);
+    rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+}
+
+message Product {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    string mainCategory = 5;
+    string subCategory = 6;
+    string imageUrl = 7;
+    string productSku = 8;
+    string brand = 9;
+}
+
+message CreateProductRequest {
+    string name = 1;
+    string description = 2;
+    double price = 3;
+    string mainCategory = 4;
+    string subCategory = 5;
+    string imageUrl = 6;
+    string brand = 8;
+}
+
+message CreateProductResponse {
+    string id = 1;
+}
+
+message GetProductRequest {
+    string id = 1;
+}
+
+message GetProductResponse {
+    Product product = 1;
+}
